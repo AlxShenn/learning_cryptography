@@ -152,6 +152,7 @@ void AuthPage::clearFields() {
 }
 
 void AuthPage::clearSession() {
+    
     QString error;
     if (!session.signOut(error)) QMessageBox::warning(this, "Завершение сеанса", error);
     clearFields();
@@ -195,6 +196,7 @@ void AuthPage::submit(const QString &login, const QString &password, QPushButton
 
 
     Session *account = &session;
+    
     watcher->setFuture(QtConcurrent::run([=] {
         QString error;
         bool ok;
@@ -213,6 +215,7 @@ void AuthPage::openRegistration() {
     QFormLayout form(&dialog);
     form.setContentsMargins(22, 20, 22, 20);
     form.setSpacing(12);
+    
     form.addRow(new QLabel(administrator ? "Первый администратор курса" : "Новый пользователь", &dialog));
     QLineEdit login(loginEdit->text().trimmed()), password, confirmation;
     login.setPlaceholderText("3–20 символов: A–Z, a–z, 0–9, _");
@@ -227,6 +230,7 @@ void AuthPage::openRegistration() {
     create->setText("Создать");
     buttons.button(QDialogButtonBox::Cancel)->setText("Отмена");
     form.addRow(&buttons);
+    
     connect(&buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
     connect(&buttons, &QDialogButtonBox::accepted, &dialog, [&] {
         if (password.text() != confirmation.text()) {
@@ -235,6 +239,7 @@ void AuthPage::openRegistration() {
         }
         submit(login.text(), password.text(), create, &dialog);
     });
+    
     if (dialog.exec() == QDialog::Accepted) {
         loginEdit->setText(login.text().trimmed());
         passwordEdit->clear();
