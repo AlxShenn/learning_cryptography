@@ -1,4 +1,3 @@
-
 BEGIN;
 SET LOCAL client_encoding = 'UTF8';
 
