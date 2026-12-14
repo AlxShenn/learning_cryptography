@@ -1,0 +1,379 @@
+/* ===== Вариант 3: Cyberpunk ===== */
+* {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 14px;
+}
+
+QWidget {
+    background-color: #0b0f14;
+    color: #d7fbe8;
+}
+
+QFrame {
+    background-color: #101820;
+    border: 1px solid #00e5c0;
+    border-radius: 10px;
+}
+
+QMainWindow > QStackedWidget {
+    border: none;
+    border-radius: 0;
+}
+
+QLabel {
+    background: transparent;
+    border: none;
+    color: #d7fbe8;
+}
+
+QLabel#title, QLabel#header {
+    color: #00e5c0;
+}
+
+QLineEdit {
+    background-color: #0b0f14;
+    border: 1px solid #1f6f5e;
+    border-radius: 5px;
+    padding: 8px 10px;
+    color: #d7fbe8;
+    selection-background-color: #00e5c0;
+    selection-color: #0b0f14;
+}
+QLineEdit:focus {
+    border: 1px solid #00e5c0;
+}
+
+QPushButton {
+    background-color: #101820;
+    color: #00e5c0;
+    border: 1px solid #00e5c0;
+    border-radius: 5px;
+    padding: 8px 18px;
+}
+QPushButton:hover   { background-color: #123029; }
+QPushButton:pressed { background-color: #0b1f1a; }
+QPushButton:default {
+    background-color: #00e5c0;
+    color: #0b0f14;
+    font-weight: bold;
+}
+QPushButton:default:hover   { background-color: #4ff5d8; }
+QPushButton:default:pressed { background-color: #00b89a; }
+QPushButton:disabled {
+    background-color: #0e141a;
+    color: #3f5f57;
+    border: 1px solid #1f3a34;
+}
+
+QStatusBar { background-color: #0b0f14; color: #4f7a70; }
+
+/* Вход */
+QFrame#authCard {
+    background-color: #0b0f14;
+    border: 1px solid #1b373c;
+    border-radius: 18px;
+}
+
+QLabel#authTitle {
+    font-size: 22pt;
+    font-weight: bold;
+}
+QLabel#authSubtitle { font-size: 13px; }
+QLabel#fieldLabel { font-size: 12px; }
+
+QLineEdit#roundedEdit, QComboBox#modeCombo {
+    background-color: #0b0f14;
+    border: 1px solid #1f6f5e;
+    border-radius: 10px;
+    padding: 8px 14px;
+    color: #d7fbe8;
+    outline: none;
+}
+QLineEdit#roundedEdit:focus, QComboBox#modeCombo:focus {
+    border-color: #00e5c0;
+}
+QComboBox#modeCombo::drop-down {
+    border: none;
+    width: 44px;
+}
+QComboBox#modeCombo::down-arrow {
+    image: url(:/styles/down.xpm);
+    width: 12px;
+    height: 7px;
+}
+QComboBox#modeCombo QAbstractItemView {
+    background-color: #101820;
+    border: 1px solid #00e5c0;
+    border-radius: 8px;
+    selection-background-color: #00e5c0;
+    selection-color: #0b0f14;
+    color: #d7fbe8;
+    outline: none;
+    padding: 4px;
+}
+
+QFrame#authCard QCheckBox {
+    background: transparent;
+    spacing: 8px;
+}
+QFrame#authCard QCheckBox::indicator {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #1f6f5e;
+    border-radius: 4px;
+}
+QFrame#authCard QCheckBox::indicator:hover { border-color: #00e5c0; }
+QFrame#authCard QCheckBox::indicator:checked {
+    background-color: #00e5c0;
+    border-color: #00e5c0;
+    image: url(:/styles/check.xpm);
+}
+
+QPushButton#primaryButton {
+    background-color: #00e5c0;
+    color: #0b0f14;
+    border: none;
+    border-radius: 14px;
+    padding: 10px 18px;
+    font-weight: bold;
+    font-size: 15px;
+    outline: none;
+}
+QPushButton#primaryButton:hover, QPushButton#primaryButton:focus { background-color: #4ff5d8; }
+QPushButton#primaryButton:pressed { background-color: #00b89a; }
+
+QPushButton#ghostButton {
+    background: transparent;
+    color: #d7fbe8;
+    border: 1px solid #00e5c0;
+    border-radius: 12px;
+    padding: 10px 18px;
+    outline: none;
+}
+QPushButton#ghostButton:hover, QPushButton#ghostButton:focus {
+    background-color: rgba(0, 229, 192, 0.12);
+}
+QPushButton#ghostButton:pressed { background-color: rgba(0, 229, 192, 0.22); }
+
+QPushButton#linkButton {
+    background: transparent;
+    color: #00e5c0;
+    padding: 4px 8px;
+    border: none;
+    outline: none;
+    font-weight: bold;
+}
+QPushButton#linkButton:hover, QPushButton#linkButton:focus {
+    color: #4ff5d8;
+    text-decoration: underline;
+}
+QPushButton#linkButton:pressed { color: #00b89a; }
+
+/* Главное меню */
+QWidget#homeMenu { background: transparent; }
+QLabel#header {
+    font-size: 20pt;
+    font-weight: bold;
+}
+QLabel#mutedLabel { color: #a5bebc; }
+QFrame#card { background-color: #0b0f14; }
+QFrame#card QLabel#title {
+    font-size: 13pt;
+    font-weight: bold;
+}
+
+/* Разделы главного меню */
+QLabel#pageTitle {
+    color: #00e5c0;
+    font-size: 22px;
+    font-weight: bold;
+}
+QLabel#topicTitle, QLabel#question {
+    font-size: 16px;
+    font-weight: bold;
+}
+StudentPage QPushButton#backButton { padding: 7px 14px; border-radius: 8px; }
+QWidget#sectionBody, StudentPage QTabWidget, StudentPage QTabWidget::pane,
+StudentPage QTabWidget > QStackedWidget,
+StudentPage QTabWidget > QStackedWidget > QWidget, QStackedWidget#articleStack,
+QSplitter#lectureSplit, QSplitter#lectureSplit::handle {
+    border: none;
+    background: transparent;
+}
+StudentPage QTabBar { background: transparent; }
+PracticePage QTabBar { font-weight: bold; }
+StudentPage QTabBar::tab {
+    background-color: #0b0f14;
+    color: #d7fbe8;
+    border: 1px solid #1f6f5e;
+    border-radius: 8px;
+    padding: 9px 5px;
+    margin-right: 4px;
+}
+StudentPage QTabBar::tab:last { margin-right: 0; }
+StudentPage QTabBar::tab:!selected:hover {
+    background-color: #123029;
+    color: #ffffff;
+}
+StudentPage QTabBar::tab:selected, StudentPage QTabBar::tab:selected:hover {
+    background-color: #00e5c0;
+    border-color: #00e5c0;
+    color: #0b0f14;
+}
+StudentPage QTabBar::tab:selected:focus { border-color: #d7fbe8; }
+
+QListWidget#lectureList, StudentPage QTextBrowser, QFrame#analysisPanel, QWidget#selfCheck {
+    background-color: #0b0f14;
+    border: 1px solid #234442;
+    border-radius: 10px;
+    color: #d7fbe8;
+    selection-background-color: #00e5c0;
+    selection-color: #0b0f14;
+}
+QListWidget#lectureList { padding: 7px; outline: none; }
+QListWidget#lectureList::item {
+    border-radius: 6px;
+    padding: 9px 0 9px 4px;
+    color: #d7fbe8;
+}
+QListWidget#lectureList::item:hover { background-color: #123029; }
+QListWidget#lectureList::item:selected, QListWidget#lectureList::item:selected:!active {
+    background-color: #00e5c0;
+    color: #0b0f14;
+}
+StudentPage QTextBrowser { padding: 12px; }
+QTextBrowser#lectureText {
+    font-family: "Segoe UI", "DejaVu Sans", sans-serif;
+    font-size: 15px;
+    padding: 10px 14px;
+}
+StudentPage QScrollBar:vertical, LectureEditorDialog QScrollBar:vertical {
+    background-color: #112021;
+    border: none;
+    width: 9px;
+    border-radius: 4px;
+}
+StudentPage QScrollBar::handle:vertical, LectureEditorDialog QScrollBar::handle:vertical {
+    background-color: #487670;
+    min-height: 28px;
+    border-radius: 4px;
+}
+StudentPage QScrollBar::handle:vertical:hover, LectureEditorDialog QScrollBar::handle:vertical:hover {
+    background-color: #00e5c0;
+}
+StudentPage QScrollBar::add-page:vertical, StudentPage QScrollBar::sub-page:vertical,
+LectureEditorDialog QScrollBar::add-page:vertical, LectureEditorDialog QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+StudentPage QScrollBar::add-line:vertical, StudentPage QScrollBar::sub-line:vertical,
+LectureEditorDialog QScrollBar::add-line:vertical, LectureEditorDialog QScrollBar::sub-line:vertical {
+    height: 0;
+}
+QWidget#selfCheck QPushButton:disabled { color: #839f99; }
+QWidget#selfCheck QRadioButton { padding: 5px; spacing: 8px; color: #d7fbe8; }
+QWidget#selfCheck QRadioButton::indicator {
+    width: 14px;
+    height: 14px;
+    border-radius: 8px;
+    border: 1px solid #7aaaa4;
+}
+QWidget#selfCheck QRadioButton::indicator:checked {
+    background-color: #00e5c0;
+    border-color: #00e5c0;
+    image: url(:/styles/check.xpm);
+}
+QFrame#analysisPanel QProgressBar {
+    background-color: #203436;
+    border: none;
+    border-radius: 5px;
+    height: 10px;
+}
+QFrame#analysisPanel QProgressBar::chunk { background-color: #00e5c0; border-radius: 5px; }
+
+/* Профиль и статистика */
+QFrame#profileCard, QFrame#metricCard, QTableWidget#attemptHistory {
+    background-color: #101820;
+    border: 1px solid #234442;
+    border-radius: 10px;
+}
+QFrame#profileCard { border-color: #1f6f5e; }
+QLabel#profileName { font-size: 18px; color: #00e5c0; font-weight: bold; }
+QLabel#metricTitle { color: #00e5c0; font-size: 16px; font-weight: bold; padding-bottom: 4px; }
+QLabel#metricValue { font-weight: bold; }
+QTableWidget#attemptHistory {
+    alternate-background-color: #112021;
+    selection-background-color: #00e5c0;
+    selection-color: #0b0f14;
+    padding: 4px;
+}
+QWidget#statisticsReport, QTableWidget#attemptHistory QHeaderView {
+    background-color: transparent;
+    border: none;
+}
+QTableWidget#attemptHistory QHeaderView::section {
+    background-color: #18302f;
+    border: none;
+    color: #aff5e5;
+    padding: 8px 10px;
+    font-weight: bold;
+}
+QTableWidget#attemptHistory::item { padding: 3px 8px; }
+LectureEditorDialog QPushButton:disabled { color: #8da6a1; }
+LectureEditorDialog QTextEdit { padding: 8px; border-color: #234442; }
+QPushButton#primaryButton:disabled { background-color: #72c7ba; color: #0b0f14; }
+
+/* Тренажёр */
+TrainerPage QStackedWidget#trainingPages, QStackedWidget#trainingPages > QWidget,
+TrainerPage QScrollArea,
+TrainerPage QScrollArea > QWidget > QWidget {
+    border: none;
+    background: transparent;
+}
+TrainerPage QPushButton#trainerTopic {
+    text-align: left;
+    background: #0b0f14;
+    border: 1px solid #28665d;
+    border-radius: 9px;
+    padding: 9px 46px 9px 16px;
+    color: #d7fbe8;
+    font-size: 15px;
+}
+TrainerPage QPushButton#trainerTopic:hover, TrainerPage QPushButton#trainerTopic:focus {
+    background: #123029;
+    border-color: #00e5c0;
+}
+QLabel#topicArrow { color: #00e5c0; font-size: 18px; padding-right: 6px; }
+TrainerPage QFrame#trainingPanel { background: #0b0f14; border: 1px solid #234442; border-radius: 10px; }
+TrainerPage QFrame#trainingFeedback { background: #112422; border: none; border-radius: 8px; }
+TrainerPage QLabel#trainingWarning { color: #ffbe97; }
+TrainerPage QLabel#trainingVerdict { color: #00e5c0; font-weight: bold; }
+TrainerPage QLabel#trainingVerdict[correct="false"] { color: #ffbe97; }
+TrainerPage QPushButton#linkButton:disabled { color: #a5bebc; }
+TrainerPage QLabel#trainingKind { color: #00e5c0; font-weight: bold; }
+TrainerPage QLabel#trainingScore { color: #00e5c0; font-size: 30px; font-weight: bold; }
+TrainerPage QProgressBar { border: none; background: #203436; border-radius: 3px; }
+TrainerPage QProgressBar::chunk { background: #00e5c0; border-radius: 3px; }
+TrainerPage QRadioButton {
+    padding: 7px 10px;
+    spacing: 10px;
+    color: #d7fbe8;
+    border-radius: 7px;
+    background: #101820;
+    border: 1px solid #234442;
+}
+TrainerPage QRadioButton:hover:enabled, TrainerPage QRadioButton:focus { border-color: #00e5c0; }
+TrainerPage QRadioButton:checked, TrainerPage QRadioButton[correct="true"]:disabled,
+TrainerPage QLineEdit[correct="true"]:disabled { background: #123029; border-color: #00e5c0; }
+TrainerPage QRadioButton[correct="false"]:checked:disabled,
+TrainerPage QLineEdit[correct="false"]:disabled { background: #382820; border-color: #ffbe97; }
+TrainerPage QRadioButton::indicator { width: 14px; height: 14px; border: 1px solid #7aaaa4; border-radius: 8px; }
+TrainerPage QRadioButton::indicator:checked {
+    background-color: #00e5c0;
+    border-color: #00e5c0;
+    image: url(:/styles/check.xpm);
+}
+TrainerPage QRadioButton[correct="false"]::indicator:checked:disabled {
+    background-color: #ffbe97;
+    border-color: #ffbe97;
+    image: none;
+}

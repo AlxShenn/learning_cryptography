@@ -1,0 +1,18 @@
+# Локальные данные, пароли подключения и запомненный вход
+.env
+.env.*
+.pgpass
+pgpass.conf
+.session
+.session.*
+/data/
+*.dump
+*.backup
+# Внеисходная сборка CMake/qmake и локальные параметры Qt Creator
+/build*/
+/cmake-build-*/
+CMakeLists.txt.user*
+CMakeUserPresets.json
+*.pro.user*
+*.pro.*.user*
+.qmake.stash
