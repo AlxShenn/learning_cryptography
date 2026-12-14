@@ -2,7 +2,7 @@
 #include <QUuid>
 
 bool sqlError(const QSqlError &cause, QString &error) {
-    // Показываем причину, но не передаём в окно служебные сведения PostgreSQL.
+
     QString code = cause.nativeErrorCode();
     if (code == "42P01" || code == "3F000" || code == "42883")
         error = "База приложения не настроена. Обратитесь к администратору.";
@@ -26,7 +26,7 @@ bool Transaction::begin(QString &error) {
         error = "Не установлен драйвер базы данных. Обратитесь к преподавателю.";
         return false;
     }
-    // Учётные данные подключения берёт libpq; паролей в проекте нет.
+
     db.setDatabaseName(qEnvironmentVariable("PGDATABASE", "cryptolearn"));
     db.setConnectOptions("connect_timeout=5;application_name=LearningCryptography");
     if (!db.open()) {
