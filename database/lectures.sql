@@ -1,5 +1,3 @@
--- Лекции: разделы, подтемы, материалы и их оформление.
--- Повторная установка сохраняет изменения преподавателя.
 BEGIN;
 SET LOCAL client_encoding = 'UTF8';
 SET LOCAL standard_conforming_strings = on;
@@ -18,7 +16,7 @@ CREATE TABLE IF NOT EXISTS cryptolearn.topics (
     title text NOT NULL CHECK (btrim(title) <> ''),
     is_course boolean NOT NULL DEFAULT true,
     revision integer NOT NULL DEFAULT 1 CHECK (revision > 0),
-    -- SHA-256 исходной записи lectures.json: id, section, title, content (UTF-8, LF, разделитель NUL).
+
     source_digest text UNIQUE CHECK (length(source_digest) = 64)
 );
 
@@ -29,8 +27,6 @@ CREATE TABLE IF NOT EXISTS cryptolearn.subtopics (
     PRIMARY KEY (topic_id, position)
 );
 
--- Один блок — абзац, подзаголовок, формула или пункт списка. Текст хранится без HTML.
--- Участки выделения: start и length в единицах UTF-16 (как у QString/QTextCursor).
 CREATE TABLE IF NOT EXISTS cryptolearn.materials (
     topic_id text NOT NULL,
     subtopic_position integer NOT NULL,
@@ -100,7 +96,6 @@ BEGIN
         ('course:summary', 1, '6.1. Обобщение курса'),
         ('course:summary', 2, '6.2. Перед тестированием');
 
-    -- Введение в криптографию
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:intro', 1, 1, 'paragraph', 'Криптография — наука о методах обеспечения конфиденциальности, целостности и аутентичности информации.', '[{"start":0,"length":12,"bold":true}]'),
         ('course:intro', 1, 2, 'paragraph', 'Криптография используется для защиты информации при её хранении и передаче. Основная задача заключается в том, чтобы посторонние лица не могли получить доступ к содержанию сообщения или незаметно изменить его.', '[]'),
@@ -160,7 +155,7 @@ BEGIN
         ('course:intro', 5, 5, 'paragraph', 'Вычислить y при известных g, x и p достаточно легко. Обратная задача — найти показатель x по известным y, g и p — называется дискретным логарифмированием. При подходящих параметрах она значительно сложнее.', '[{"start":125,"length":28,"bold":true}]'),
         ('course:intro', 5, 6, 'paragraph', 'Предполагаемая односторонность таких преобразований лежит в основе многих криптографических алгоритмов и протоколов.', '[]');
 
-    -- Тема 1. Математические основы: алгебраические структуры
+
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:algebra', 1, 1, 'paragraph', 'Множество — совокупность некоторых объектов. Например, множество натуральных чисел:', '[{"start":0,"length":9,"bold":true}]'),
         ('course:algebra', 1, 2, 'formula', 'A = {1, 2, 3, 4, 5, …}.', '[]'),
@@ -221,7 +216,6 @@ BEGIN
         ('course:algebra', 4, 8, 'paragraph', 'Пример. Полем является множество действительных чисел ℝ. В нём 10 / 2 = 5. Деление возможно, поскольку знаменатель не равен нулю. Деление на ноль не определено.', '[{"start":0,"length":7,"bold":true}]'),
         ('course:algebra', 4, 9, 'paragraph', 'Для сравнения: ℤ — кольцо, но не поле. В нём, например, нет целого числа, обратного к 2 по умножению. Различие между этими структурами важно при изучении операций, используемых в криптографических алгоритмах.', '[]');
 
-    -- Тема 2. Математические основы: теория чисел
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:numbers', 1, 1, 'paragraph', 'Делимость в кольце целых чисел описывает возможность представить одно число в виде произведения другого числа на некоторый целый множитель.', '[{"start":0,"length":30,"bold":true}]'),
         ('course:numbers', 1, 2, 'paragraph', 'Пусть a и b — целые числа. Число a делится на b, если существует такое целое число c, что a = bc.', '[]'),
@@ -318,7 +312,7 @@ BEGIN
         ('course:numbers', 9, 7, 'paragraph', 'Малая теорема Ферма является частным случаем теоремы Эйлера. Теорема Эйлера применяется при взаимной простоте a и n. Когда модуль p прост и не делит a, имеем φ(p) = p − 1 и получаем малую теорему Ферма.', '[]'),
         ('course:numbers', 9, 8, 'paragraph', 'Обе теоремы используются при вычислении больших степеней по модулю.', '[]');
 
-    -- Тема 3. Вычислительные алгоритмы в криптографии
+
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:algorithms', 1, 1, 'paragraph', 'Алгоритм Евклида используется для нахождения наибольшего общего делителя двух чисел. Основная идея заключается в последовательном делении чисел с остатком. На каждом шаге делитель становится новым делимым, а остаток — новым делителем.', '[]'),
         ('course:algorithms', 1, 2, 'formula', 'НОД(a, b) = НОД(b, a mod b) при b > 0.', '[]'),
@@ -415,7 +409,6 @@ BEGIN
         ('course:algorithms', 7, 8, 'formula', '13/8 = [1; 1, 1, 1, 2].', '[{"start":0,"length":23,"bold":true}]'),
         ('course:algorithms', 7, 9, 'paragraph', 'Если остановиться раньше, получим последовательность рациональных приближений: 1, 2, 3/2, 5/3. Полная конечная цепная дробь даёт исходное число 13/8.', '[]');
 
-    -- Тема 4. Протоколы обмена ключами и шифрования
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:protocols', 1, 1, 'paragraph', 'Протокол Диффи — Хеллмана предназначен для согласования общего секрета между участниками связи через открытый канал. Обе стороны получают одинаковое секретное значение, хотя все промежуточные открытые данные видны наблюдателю.', '[{"start":0,"length":25,"bold":true}]'),
         ('course:protocols', 1, 2, 'paragraph', 'Важно: протокол не шифрует сообщения. Он позволяет получить общий секрет, из которого можно выработать ключ.', '[{"start":0,"length":6,"bold":true}]'),
@@ -546,7 +539,6 @@ BEGIN
         ('course:protocols', 6, 11, 'bullet', 'Недостатки: высокая вычислительная сложность, меньшая скорость по сравнению с симметричными алгоритмами и необходимость проверки подлинности открытых ключей.', '[{"start":0,"length":11,"bold":true}]'),
         ('course:protocols', 6, 12, 'paragraph', 'На практике часто применяется комбинированная схема: асимметричная криптография используется для согласования или передачи ключа, а симметричная — для последующего шифрования больших объёмов данных.', '[{"start":30,"length":21,"bold":true}]');
 
-    -- Тема 5. Хэш-функции и целостность данных
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:hashes', 1, 1, 'paragraph', 'Хэш-функция — функция, преобразующая входные данные произвольной длины в значение фиксированной длины. Полученное значение называется хэшем, хэш-значением или дайджестом.', '[{"start":0,"length":11,"bold":true},{"start":134,"length":5,"bold":true}]'),
         ('course:hashes', 1, 2, 'formula', 'H(x) = h.', '[]'),
@@ -635,7 +627,7 @@ BEGIN
         ('course:hashes', 6, 18, 'bullet', 'Даже небольшое изменение исходных данных должно существенно менять результат.', '[]'),
         ('course:hashes', 6, 19, 'bullet', 'Хэширование не является шифрованием. Оно используется для контроля целостности, в схемах подписи, при проверке паролей и аутентификации сообщений.', '[]');
 
-    -- Тема 6. Итоговое обобщение и тестирование
+
     INSERT INTO cryptolearn.materials (topic_id, subtopic_position, position, kind, body, formatting) VALUES
         ('course:summary', 1, 1, 'paragraph', 'Вернёмся к задаче Алисы и Боба. Они хотят передать сообщение «ПРИВЕТ» по открытому каналу. Что необходимо сделать и какие инструменты курса для этого нужны?', '[]'),
         ('course:summary', 1, 2, 'heading', 'Подтвердить подлинность собеседника', '[]'),
@@ -660,15 +652,15 @@ BEGIN
 END;
 $course$;
 
--- Новые разборы добавляются в конец каждой темы, не заменяя материал преподавателя.
--- Применяется и к базам первой версии. Идентификаторы и порядок существующих записей сохраняются.
+
+
 DO $examples$
 DECLARE
     unit record;
     section_no integer;
     changed_topics text[] := ARRAY[]::text[];
 BEGIN
-    -- Обновление до версии 2 завершает quiz.sql.
+
     IF EXISTS (SELECT FROM cryptolearn.migrations WHERE version = 2) THEN RETURN; END IF;
 
     FOR unit IN SELECT * FROM (VALUES
