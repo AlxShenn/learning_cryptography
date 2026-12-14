@@ -45,7 +45,6 @@ void MainWindow::handleLogout() {
     pages->setCurrentWidget(auth);
 }
 
-// Запоминаем меню, из которого пришли. При выходе удаляем страницу с данными пользователя.
 void MainWindow::openPage(StudentPage *page) {
     QWidget *home = pages->currentWidget();
     pages->addWidget(page);
