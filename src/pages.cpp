@@ -39,7 +39,7 @@ QButtonGroup *addOptions(QVBoxLayout *layout, int count, QPushButton *action) {
 }
 
 void showOptions(QButtonGroup *group, const QStringList &options) {
-    group->setExclusive(false); // Снимаем выделение предыдущего ответа.
+    group->setExclusive(false); 
     for (QAbstractButton *button : group->buttons()) {
         int i = group->id(button);
         button->setChecked(false);
