@@ -17,7 +17,8 @@
 #include <QVBoxLayout>
 
 namespace {
-// Сохраняем выделение ответа ученика, но отличаем ошибку от правильного варианта.
+
+
 void mark(QWidget *widget, bool correct) {
     widget->setProperty("correct", correct);
     widget->style()->unpolish(widget);
@@ -273,7 +274,8 @@ void TrainerPage::showFeedback() {
                                : "Раздел " + question.section + " недоступен");
     reference->setEnabled(section != nullptr);
     reference->show();
-    // На небольших экранах после перерасчёта разметки прокручиваем до разбора.
+
+    
     QTimer::singleShot(0, this, [this] {
         if (feedback->isVisible()) scroll->ensureWidgetVisible(feedback, 0, 8);
     });
