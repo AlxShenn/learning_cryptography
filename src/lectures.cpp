@@ -16,7 +16,8 @@ QString json(const QJsonArray &items) {
 }
 
 bool insertContents(Transaction &tx, const LectureRecord &lecture, QString &error) {
-    // Передаём два набора параметров, а не выполняем отдельный запрос для каждого абзаца.
+
+    
     QJsonArray sections, blocks;
     int section = 0;
     for (const Subtopic &subtopic : lecture.subtopics) {
@@ -93,8 +94,8 @@ bool CourseStore::load(QVector<LectureRecord> &lectures, QString &error) {
             error = "Повреждено оформление материала: " + sections.last().title;
             return false;
         }
-        // Поддерживаем и уже загруженные из SQL формулы с переносами Windows:
-        // CR не должен превращать строку одной формулы в отдельный абзац.
+
+        
         QString body = q.value(8).toString().replace("\r\n", "\n");
         sections.last().materials.append({q.value(7).toString(), body, formatting.array()});
     }
@@ -113,7 +114,7 @@ bool CourseStore::load(QVector<LectureRecord> &lectures, QString &error) {
         for (int column = 2; column <= 4; ++column) {
             question.options.append(q.value(column).toString());
         }
-        // В PostgreSQL ответы нумеруются с 1, а в списке Qt — с 0.
+
         question.answer = q.value(5).toInt() - 1;
         question.explanation = q.value(6).toString();
         result[index].questions.append(question);
@@ -143,7 +144,7 @@ bool CourseStore::save(LectureRecord &lecture, QString &error, const QString &se
         error = "Другой преподаватель изменил или удалил лекцию. Скопируйте свои правки и откройте редактор заново.";
         return false;
     }
-    // Удаление подтем каскадно удаляет только их блоки. Тест и другие темы не меняются.
+
     if (!tx.execute(q, "DELETE FROM cryptolearn.subtopics WHERE topic_id = ?", {lecture.id}, error)
         || !insertContents(tx, lecture, error) || !tx.commit(error)) return false;
     ++lecture.revision;
@@ -176,8 +177,8 @@ bool CourseStore::importLegacy(const QString &fileName, int &added, QString &err
             error = "Некорректная запись в lectures.json. Импорт отменён.";
             return false;
         }
-        // В первых двух демонстрационных лекциях ID были случайными. Сверяем
-        // раздел, название и текст целиком, чтобы не отбросить правки преподавателя.
+
+        
         const QByteArray body = QStringList{tab, title, content}.join(QChar::Null).toUtf8();
         if (old["courseVersion"].toInt() == 0) {
             std::string sample = sha256(body.toStdString());
@@ -195,7 +196,6 @@ bool CourseStore::importLegacy(const QString &fileName, int &added, QString &err
                      {extra.id, tab, title, digest}, error)) return false;
         if (q.numRowsAffected() == 0) continue;
 
-        // Только однократный импорт читает прежний HTML. В таблицы попадают обычные блоки.
         QTextDocument document;
         document.setDefaultStyleSheet("p.formula {margin-left: 10px;}");
         document.setHtml(content);
