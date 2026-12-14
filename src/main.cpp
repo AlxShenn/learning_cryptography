@@ -17,7 +17,7 @@ int main(int argc, char *argv[]) {
     MainWindow window(session);
     window.show();
     const int status = app.exec();
-    // Окно могли закрыть, пока в рабочем потоке проверялся пароль.
+
     QThreadPool::globalInstance()->waitForDone();
     session.finish();
     return status;
