@@ -1,8 +1,7 @@
--- Аккаунты, сеансы и права. Выполнить после lectures.sql и quiz.sql от владельца курса.
--- Технические роли не получают паролей из проекта. Задайте их отдельно.
+
 BEGIN;
 SET LOCAL client_encoding = 'UTF8';
--- База выделена приложению: только владелец создаёт объекты в общей схеме.
+
 REVOKE CREATE ON SCHEMA public FROM PUBLIC;
 CREATE EXTENSION IF NOT EXISTS pgcrypto WITH SCHEMA public;
 DO $roles$
@@ -21,7 +20,7 @@ BEGIN
 END;
 $roles$;
 
--- Закрытые таблицы и отдельно доступные клиенту функции.
+
 CREATE SCHEMA IF NOT EXISTS cryptolearn_private;
 CREATE SCHEMA IF NOT EXISTS cryptolearn_api;
 REVOKE ALL ON SCHEMA cryptolearn_private, cryptolearn_api FROM PUBLIC, cryptolearn_reader, cryptolearn_editor;
@@ -37,7 +36,7 @@ CREATE TABLE IF NOT EXISTS cryptolearn_private.accounts (
     sign_in_count bigint NOT NULL DEFAULT 0 CHECK (sign_in_count >= 0)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS unique_login_name ON cryptolearn_private.accounts (lower(login_name COLLATE "C"));
--- Один первоначальный администратор на курс, в том числе при одновременной регистрации.
+
 CREATE UNIQUE INDEX IF NOT EXISTS one_administrator ON cryptolearn_private.accounts (is_administrator) WHERE is_administrator;
 
 CREATE TABLE IF NOT EXISTS cryptolearn_private.credentials (
@@ -46,7 +45,7 @@ CREATE TABLE IF NOT EXISTS cryptolearn_private.credentials (
     password_check bytea NOT NULL CHECK (octet_length(password_check) = 32)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS unique_password_salt ON cryptolearn_private.credentials(password_salt);
--- Старые проверочные значения нельзя принять за SHA-256. Профили и история остаются.
+
 ALTER TABLE cryptolearn_private.credentials ADD COLUMN IF NOT EXISTS uses_sha256 boolean NOT NULL DEFAULT false;
 ALTER TABLE cryptolearn_private.credentials ALTER COLUMN uses_sha256 SET DEFAULT true;
 
@@ -59,7 +58,6 @@ CREATE TABLE IF NOT EXISTS cryptolearn_private.login_sessions (
 );
 CREATE INDEX IF NOT EXISTS session_expiration ON cryptolearn_private.login_sessions (expires_at);
 
--- После обновления старая программа не должна писать хеши прежнего формата.
 DROP FUNCTION IF EXISTS cryptolearn_api.create_account(text, text, text, boolean);
 DROP FUNCTION IF EXISTS cryptolearn_api.sign_in(text, text, boolean, boolean);
 DROP FUNCTION IF EXISTS cryptolearn_private.seal_password(bytea, text);
@@ -83,8 +81,7 @@ DECLARE
 BEGIN
     IF requested_login COLLATE "C" !~ '^[A-Za-z0-9_]{3,20}$' OR salt_hex !~ '^[0-9a-f]{32}$'
        OR password_hash !~ '^[0-9a-f]{64}$' THEN RETURN 'invalid'; END IF;
-    -- Только владелец функции при разовом переносе старого профиля.
-    -- Обычная регистрация никогда не заменяет чужой пароль.
+
     IF session_user = current_user THEN
         UPDATE cryptolearn_private.credentials c
            SET password_salt = decode(salt_hex, 'hex'), password_check = decode(password_hash, 'hex'), uses_sha256 = true
@@ -140,7 +137,6 @@ BEGIN
 END;
 $$;
 
--- Сеанс привязан к роли подключения PostgreSQL. Имя пользователя от клиента не заменяет проверку сеанса.
 CREATE OR REPLACE FUNCTION cryptolearn_private.actor(ticket text)
 RETURNS SETOF cryptolearn_private.accounts LANGUAGE sql STABLE STRICT SET search_path = pg_catalog, pg_temp AS $$
     SELECT a.* FROM cryptolearn_private.login_sessions s JOIN cryptolearn_private.accounts a USING (account_id)
@@ -169,7 +165,6 @@ RETURNS SETOF text LANGUAGE sql SECURITY DEFINER STABLE STRICT SET search_path =
     ORDER BY is_administrator, lower(login_name COLLATE "C")
 $$;
 
--- Для редактора недостаточно выбрать режим в окне. Проверяем серверный сеанс в той же транзакции.
 CREATE OR REPLACE FUNCTION cryptolearn_api.may_edit_course()
 RETURNS boolean LANGUAGE sql SECURITY DEFINER STABLE SET search_path = pg_catalog, pg_temp AS $$
     SELECT EXISTS (SELECT FROM cryptolearn_private.actor(current_setting('cryptolearn.session_key', true))
@@ -186,7 +181,7 @@ REVOKE EXECUTE ON FUNCTION cryptolearn_api.account_names(text) FROM cryptolearn_
 REVOKE ALL ON ALL TABLES IN SCHEMA cryptolearn FROM PUBLIC, cryptolearn_reader, cryptolearn_editor;
 GRANT SELECT ON cryptolearn.topics, cryptolearn.subtopics, cryptolearn.materials, cryptolearn.quiz_questions
     TO cryptolearn_reader, cryptolearn_editor;
--- Не потерять доступ к банку при повторной настройке прав после trainer.sql.
+
 DO $trainer_grant$
 BEGIN
     IF to_regclass('cryptolearn.trainer_questions') IS NOT NULL THEN
@@ -198,7 +193,7 @@ GRANT INSERT, UPDATE (title, revision) ON cryptolearn.topics TO cryptolearn_edit
 GRANT INSERT, DELETE ON cryptolearn.subtopics TO cryptolearn_editor;
 GRANT INSERT ON cryptolearn.materials TO cryptolearn_editor;
 
--- Ограничения строк действуют и вне Qt. Владелец таблиц может проводить миграции.
+
 ALTER TABLE cryptolearn.topics ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cryptolearn.subtopics ENABLE ROW LEVEL SECURITY;
 ALTER TABLE cryptolearn.materials ENABLE ROW LEVEL SECURITY;
