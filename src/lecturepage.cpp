@@ -127,7 +127,7 @@ public:
             outline->addItem("Итоговый тест");
         }
         connect(outline, &QListWidget::currentRowChanged, this, &Reader::jumpTo);
-        // Повторный щелчок возвращает к началу уже выбранного подраздела.
+
         connect(outline, &QListWidget::itemClicked, this, [this] { jumpTo(outline->currentRow()); });
         connect(browser->verticalScrollBar(), &QScrollBar::valueChanged, this, &Reader::updateOutline);
         outline->setCurrentRow(0);
