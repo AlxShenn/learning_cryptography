@@ -4,11 +4,10 @@
 
 namespace {
 quint64 magnitude(qint64 number) {
-    // Даже модуль минимального qint64 представим в беззнаковом типе.
+
     return number < 0 ? -quint64(number) : quint64(number);
 }
 
-// Буквы нумеруются от 0 (A) до 25 (Z). Поправка нужна для отрицательных сдвигов.
 QChar letter(int number) {
     int index = number % 26;
     if (index < 0) index += 26;
@@ -78,7 +77,7 @@ bool Learning::vigenere(const QString &text, const QString &key, bool decrypt, Q
 
     int j = 0;
     for (int i = 0; i < output.size(); ++i) {
-        if (!output.at(i).isLetter()) continue; // Пробелы и знаки не расходуют ключ.
+        if (!output.at(i).isLetter()) continue;
         int x = output.at(i).unicode() - 'A';
         int shift = keyword.at(j % keyword.size()).unicode() - 'A';
         output[i] = letter(decrypt ? x - shift : x + shift);
@@ -88,7 +87,6 @@ bool Learning::vigenere(const QString &text, const QString &key, bool decrypt, Q
 }
 
 bool Learning::caesar(const QString &text, const QString &shift, bool decrypt, QString &output, QString &error) {
-    // Шифр Цезаря — частный случай аффинного шифра: a = 1.
     return affine(text, "1", shift, decrypt, output, error);
 }
 
@@ -98,7 +96,7 @@ bool Learning::affine(const QString &text, const QString &multiplier, const QStr
     int a = multiplier.toInt(&ok);
     int inverse = 0;
     if (ok && a > 0 && a < 26) {
-        // Ищем обратное число: a * inverse ≡ 1 (mod 26).
+        
         for (int i = 1; i < 26; ++i) {
             if (a * i % 26 == 1) {
                 inverse = i;
