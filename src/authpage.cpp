@@ -21,7 +21,7 @@ class RegistrationDialog : public QDialog {
 public:
     RegistrationDialog(QWidget *parent) : QDialog(parent) {}
 
-    // Не закрывать форму во время записи, в том числе клавишей Esc.
+    // не закрывать форму во время записи
     void reject() override {
         if (isEnabled()) QDialog::reject();
     }
@@ -163,7 +163,8 @@ void AuthPage::performLogin() {
     submit(loginEdit->text(), password, loginButton);
 }
 
-// Если передан диалог, создаём аккаунт. На основной форме выполняем вход.
+
+
 void AuthPage::submit(const QString &login, const QString &password, QPushButton *button, QDialog *dialog) {
     const bool registration = dialog != nullptr;
     const bool administrator = roleCombo->currentIndex() == 1;
@@ -174,8 +175,9 @@ void AuthPage::submit(const QString &login, const QString &password, QPushButton
     button->setText(registration ? "Создаём…" : "Проверяем данные…");
     form->setEnabled(false);
 
-    // Когда ответ придёт, снова включаем форму и показываем результат.
+    
     QFutureWatcher<QString> *watcher = new QFutureWatcher<QString>(form);
+    
     connect(watcher, &QFutureWatcher<QString>::finished, form, [=] {
         const QString error = watcher->result();
         watcher->deleteLater();
@@ -191,7 +193,7 @@ void AuthPage::submit(const QString &login, const QString &password, QPushButton
         }
     });
 
-    // Пароль проверяется в фоне. Окно не зависает, виджеты здесь не нужны.
+
     Session *account = &session;
     watcher->setFuture(QtConcurrent::run([=] {
         QString error;
