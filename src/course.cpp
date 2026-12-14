@@ -13,7 +13,7 @@ void applyFormatting(const QTextBlock &block, const QJsonArray &spans) {
         const QJsonObject style = span.toObject();
         const int start = style["start"].toInt(-1);
         const int length = style["length"].toInt();
-        // Не выходим за границы абзаца даже после ручной правки текста в БД.
+
         if (start < 0 || length <= 0 || start > block.length() - 1 - length) continue;
         QTextCharFormat format;
         if (style["bold"].toBool()) format.setFontWeight(QFont::Bold);
@@ -83,7 +83,7 @@ void appendBlock(QTextCursor &cursor, const LectureMaterial &material) {
         if (!list || list->format().style() != style) cursor.createList(style);
         else list->add(cursor.block());
     }
-    // Переносы внутри формулы не создают новые материалы.
+
     QString body = material.body;
     cursor.insertText(body.replace('\n', QChar::LineSeparator), text);
     applyFormatting(cursor.block(), material.formatting);
@@ -121,7 +121,7 @@ bool LectureDocument::read(const QTextDocument &document, LectureRecord &lecture
             sections.append(Subtopic{body.trimmed(), {}});
             continue;
         }
-        // У старых дополнительных лекций могло не быть оглавления.
+
         if (sections.isEmpty()) {
             if (body.trimmed().isEmpty()) continue;
             sections.append(Subtopic{lecture.title, {}});
