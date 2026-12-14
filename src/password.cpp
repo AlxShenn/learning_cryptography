@@ -19,7 +19,7 @@ QString hashPassword(const QString &password, const QString &salt, QString &erro
         error = "Задайте LC_PEPPER в окружении запуска программы.";
         return {};
     }
-    // Один SHA-256: соль + ":" + пароль + ":" + перец. В БД передаём только хеш.
+
     std::string hash = makePasswordHash(password.toStdString(), salt.toStdString(), pepper.toStdString());
     return QString::fromStdString(hash);
 }
@@ -36,7 +36,7 @@ bool isHexKey(const QByteArray &value) {
 }
 
 bool ProfileFiles::retireLegacyLogin() {
-    // Не доверяем локальному списку ролей старой версии. Сами файлы оставляем владельцу.
+
     QSettings settings;
     if (settings.contains("session/login") || settings.contains("session/token")) settings.remove("session");
     if (settings.value("upgrade/profileNotice").toBool()) return false;
