@@ -131,7 +131,7 @@ void LectureEditorDialog::exportLecture() {
         return;
     }
 
-    // Сохраняем только материал лекции, без ответов теста и данных пользователей.
+    
     const LectureRecord &lecture = lectures.at(currentRow);
     QJsonObject item;
     item["id"] = lecture.id;
