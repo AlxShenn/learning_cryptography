@@ -82,7 +82,6 @@ void PracticePage::addCipherTab(QTabWidget *tabs, Activity cipher, const QString
     result->setPlaceholderText("Здесь появится результат преобразования.");
     layout->addWidget(result);
 
-    // У обеих кнопок одна форма. Отличается только направление преобразования.
     QButtonGroup *actions = new QButtonGroup(page);
     actions->addButton(encryptButton);
     actions->addButton(decryptButton);
