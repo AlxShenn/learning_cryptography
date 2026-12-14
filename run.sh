@@ -3,7 +3,6 @@ set -eu
 export PGHOST="${PGHOST:-localhost}"
 export PGDATABASE="${PGDATABASE:-cryptolearn}"
 
-# Копирование и восстановление выполняет владелец БД, без запуска Qt.
 case "${1:-start}" in
     backup)
         umask 077
