@@ -28,8 +28,7 @@ void Quiz::next() {
 }
 
 namespace {
-// Сначала берём разные подтемы и способы вычисления. Если групп мало,
-// добираем другие задания из уже выбранных групп без повторения вопроса.
+
 QVector<TrainingQuestion> sample(QVector<TrainingQuestion> &pool, int count) {
     std::shuffle(pool.begin(), pool.end(), *QRandomGenerator::global());
     QVector<TrainingQuestion> result, rest;
@@ -68,7 +67,6 @@ bool TrainingRound::start(const QString &topic, const QVector<TrainingQuestion> 
         return false;
     }
 
-    // В каждом варианте 3 вопроса по теории и 4 по практике или наоборот.
     QRandomGenerator *random = QRandomGenerator::global();
     if (concepts.size() == 3) theory = 3;
     else if (problems.size() == 3) theory = 4;
@@ -119,8 +117,8 @@ bool TrainingRound::next() {
 }
 
 const Subtopic *TrainingQuestion::source(const QVector<LectureRecord> &course) const {
-    // У итоговой темы есть ссылки и на ранние разделы. Перемещение подтемы в
-    // редакторе не меняет ссылку, пока у заголовка сохраняется номер из лекции.
+
+    
     const QString prefix = section + ". ";
     for (const LectureRecord &lecture : course) {
         if (!lecture.isCourseTopic) continue;
