@@ -1,4 +1,3 @@
--- Статистика и проверка результатов итогового теста. Выполнить после accounts.sql.
 BEGIN;
 SET LOCAL client_encoding = 'UTF8';
 
@@ -29,7 +28,7 @@ BEGIN
 END;
 $$;
 
--- Сервер заново считает балл и отвергает неполную попытку. Тексты ответов не записываются.
+
 CREATE OR REPLACE FUNCTION cryptolearn_api.finish_quiz(ticket text, topic text, answers integer[], shown_score integer)
 RETURNS boolean LANGUAGE plpgsql SECURITY DEFINER STRICT SET search_path = pg_catalog, pg_temp AS $$
 DECLARE
@@ -68,7 +67,7 @@ LANGUAGE sql SECURITY DEFINER STABLE STRICT SET search_path = pg_catalog, pg_tem
     ORDER BY q.completed_at DESC, q.attempt_id DESC
 $$;
 
--- Программе нужны только функции, а не прямой доступ к учебной истории.
+
 REVOKE ALL ON cryptolearn_private.study_activity, cryptolearn_private.quiz_attempts
     FROM PUBLIC, cryptolearn_reader, cryptolearn_editor;
 REVOKE ALL ON FUNCTION cryptolearn_api.record_activity(text, text),
