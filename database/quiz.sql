@@ -1,4 +1,3 @@
--- Итоговый тест. Выполнить после lectures.sql.
 BEGIN;
 SET LOCAL client_encoding = 'UTF8';
 
@@ -24,7 +23,7 @@ BEGIN
         RETURN;
     END IF;
 
-    -- В старом курсе первые шесть вопросов уже были. Не заменяем их и правки преподавателя.
+
     IF new_quiz THEN
         INSERT INTO cryptolearn.quiz_questions (topic_id, position, prompt, choices, correct_choice, explanation) VALUES
             ('course:summary', 1, 'Какое свойство позволяет обнаружить изменение сообщения?', ARRAY['Конфиденциальность', 'Целостность', 'Аутентичность'], 2, 'Целостность означает, что изменение данных можно обнаружить.'),
