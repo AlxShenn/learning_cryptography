@@ -133,7 +133,8 @@ bool Session::startTraining(const QVector<LectureRecord> &course, int topicIndex
     const LectureRecord &topic = course.at(topicIndex);
     QVector<TrainingQuestion> bank, available;
     if (!TrainerStore::load(topic.id, bank, error)) return false;
-    // Не спрашиваем по удалённым преподавателем разделам, в том числе в «Итогах».
+
+    
     for (const TrainingQuestion &question : bank) {
         if (question.source(course)) available.append(question);
     }
