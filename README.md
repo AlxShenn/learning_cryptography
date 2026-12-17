@@ -5,7 +5,7 @@
 ## Структура
 
 - [include/](include) — заголовки `.h`.
-- [src/](src) — реализация `.cpp`. Начните с [main.cpp](src/main.cpp) и [mainwindow.cpp](src/mainwindow.cpp): здесь запуск, оба меню и переключение страниц в одном окне.
-- [database/](database) — установка PostgreSQL, лекции, [итоговый тест](database/quiz.sql), [тренажёр](database/trainer.sql), аккаунты и статистика.
+- [src/](src) — реализация `.cpp`. В main.cpp и mainwindow.cpp: запуск, оба меню и переключение страниц в одном окне.
+- [database/](database) — установка PostgreSQL, лекции, итоговый тест, тренажёр, аккаунты и статистика.
 - [resources/](resources) — стили и значки.
 
