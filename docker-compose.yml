@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: cryptolearn
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      EDITOR_PASSWORD: ${EDITOR_PASSWORD}
+      READER_PASSWORD: ${READER_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./database:/db:ro
+      - ./docker/init-db.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cryptolearn"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
